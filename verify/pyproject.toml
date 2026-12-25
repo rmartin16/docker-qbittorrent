@@ -9,7 +9,7 @@ dependencies = [
 
 [dependency-groups]
 # not installed; only pins the uv version that setup-uv reads from uv.lock
-uv = ["uv==0.13.5"]
+uv = ["uv==0.14.0"]
 
 [tool.uv]
 package = false
