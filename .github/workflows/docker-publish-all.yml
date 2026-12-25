@@ -75,7 +75,7 @@ jobs:
             # only affects the verify step, so it's tested on PRs but doesn't
             # warrant republishing every image
             verify:
-              - ".github/verify/**"
+              - "verify/**"
 
   libtorrent-versions:
     uses: ./.github/workflows/libtorrent-latest-versions.yml

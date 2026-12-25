@@ -1,3 +1,3 @@
 .idea
 downloads/*.tar.gz
-.github/verify/.venv
+verify/.venv
