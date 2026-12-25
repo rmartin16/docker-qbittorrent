@@ -155,7 +155,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version-file: .github/verify/uv.lock
+          version-file: verify/uv.lock
 
       - name: Verify image
         run: |
@@ -165,9 +165,9 @@ jobs:
           # wait for the WebUI to accept connections before querying it
           timeout 60 sh -c 'until curl -s -o /dev/null http://localhost:8080; do sleep 1; done'
           docker logs qbt
-          uv run --project .github/verify python -c 'from qbittorrentapi import Client; client=Client("localhost",8080,"admin","adminadmin"); print(f"{client.app.version=}"); print(f"{client.app.build_info=}"); assert client.app.build_info.libtorrent=="${{ steps.lt.outputs.version }}.0"'
+          uv run --project verify python -c 'from qbittorrentapi import Client; client=Client("localhost",8080,"admin","adminadmin"); print(f"{client.app.version=}"); print(f"{client.app.build_info=}"); assert client.app.build_info.libtorrent=="${{ steps.lt.outputs.version }}.0"'
           if [ "${{ inputs.version-style }}" = "release" ]; then
-            uv run --project .github/verify python -c 'from qbittorrentapi import Client; client=Client("localhost",8080,"admin","adminadmin"); assert client.app.version.lower()=="v${{ matrix.QBITTORRENT_VERSION }}"'
+            uv run --project verify python -c 'from qbittorrentapi import Client; client=Client("localhost",8080,"admin","adminadmin"); assert client.app.version.lower()=="v${{ matrix.QBITTORRENT_VERSION }}"'
           fi
           docker exec qbt /bin/sh -c "tail -n+1 /build_commit.*"
 

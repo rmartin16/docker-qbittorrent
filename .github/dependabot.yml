@@ -30,6 +30,6 @@ updates:
 
   # locked dependencies for the "Verify image" CI step
   - package-ecosystem: "uv"
-    directory: "/.github/verify"
+    directory: "/verify"
     schedule:
       interval: "weekly"
